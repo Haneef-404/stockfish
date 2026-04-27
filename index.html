@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stockfish Test</title>
+    <style>
+      body { font-family: Arial; padding: 20px; }
+      #log { white-space: pre-wrap; background: #eee; padding: 10px; }
+    </style>
+  </head>
+
+  <body>
+    <h1>Stockfish test</h1>
+    <div id="log">Loading engine…</div>
+
+    <script>
+      const logBox = document.getElementById("log");
+      const log = (msg) => {
+        console.log(msg);
+        logBox.textContent += "\n" + msg;
+      };
+
+      // Load your engine from GitHub Pages
+      const engine = new Worker("https://haneef-404.github.io/stockfish/stockfish-18-lite-single.js");
+
+      engine.onmessage = (event) => {
+        log(event.data);
+      };
+
+      // Initialize engine
+      engine.postMessage("uci");
+      engine.postMessage("isready");
+
+      // Set starting position
+      engine.postMessage("position startpos");
+
+      // Full depth infinite analysis
+      engine.postMessage("go infinite");
+    </script>
+  </body>
+</html>
